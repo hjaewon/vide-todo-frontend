@@ -1,0 +1,114 @@
+.main-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-info span {
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background: white;
+  color: #667eea;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.calendar-section {
+  width: 66.66%;
+  transition: width 0.3s;
+  overflow: hidden;
+}
+
+.calendar-section.full-width {
+  width: 100%;
+}
+
+.memo-section {
+  width: 33.33%;
+  transition: width 0.3s, opacity 0.3s;
+  overflow: hidden;
+}
+
+.memo-section.hidden {
+  width: 0;
+  opacity: 0;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .main-header {
+    padding: 12px 15px;
+  }
+
+  .main-header h1 {
+    font-size: 18px;
+  }
+
+  .user-info span {
+    font-size: 12px;
+  }
+
+  .logout-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .main-content {
+    flex-direction: column;
+  }
+
+  .calendar-section {
+    width: 100% !important;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .memo-section {
+    width: 100% !important;
+    height: 50vh;
+  }
+
+  .memo-section.hidden {
+    height: 0;
+  }
+}
+

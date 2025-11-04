@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import Calendar from '../components/Calendar/Calendar';
+import Memo from '../components/Memo/Memo';
+import './MainPage.css';
+
+const MainPage = () => {
+  const [isMemoVisible, setIsMemoVisible] = useState(true);
+  const { user, logout } = useAuth();
+
+  return (
+    <div className="main-page">
+      <header className="main-header">
+        <h1>할일 앱</h1>
+        <div className="user-info">
+          <span>{user?.nickname}님 환영합니다!</span>
+          <button onClick={logout} className="logout-btn">
+            로그아웃
+          </button>
+        </div>
+      </header>
+      <div className="main-content">
+        <div className={`calendar-section ${!isMemoVisible ? 'full-width' : ''}`}>
+          <Calendar />
+        </div>
+        <div className={`memo-section ${!isMemoVisible ? 'hidden' : ''}`}>
+          <Memo isVisible={isMemoVisible} onToggle={() => setIsMemoVisible(!isMemoVisible)} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MainPage;
+

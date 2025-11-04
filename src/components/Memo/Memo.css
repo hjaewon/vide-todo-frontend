@@ -1,0 +1,137 @@
+.memo-toggle-btn {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  z-index: 100;
+}
+
+.memo-toggle-btn:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.memo-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-left: 1px solid #e0e0e0;
+}
+
+.memo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f8f9fa;
+}
+
+.memo-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.memo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.last-saved {
+  font-size: 12px;
+  color: #666;
+}
+
+.save-btn,
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+  font-size: 14px;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #218838;
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.close-btn {
+  font-size: 20px;
+  color: #666;
+}
+
+.close-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.memo-textarea {
+  flex: 1;
+  border: none;
+  padding: 20px;
+  font-size: 14px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.memo-textarea::placeholder {
+  color: #aaa;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .memo-container {
+    border-left: none;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .memo-header {
+    padding: 15px;
+  }
+
+  .memo-header h3 {
+    font-size: 16px;
+  }
+
+  .last-saved {
+    display: none;
+  }
+
+  .memo-textarea {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .memo-toggle-btn {
+    right: 10px;
+    top: 10px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+

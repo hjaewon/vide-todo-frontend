@@ -29,7 +29,14 @@ const Calendar = () => {
 
   const loadMonthTodos = async (year, month) => {
     try {
-      const response = await todosAPI.getAllTodos();
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        console.error('사용자 정보가 없습니다.');
+        return;
+      }
+
+      const response = await todosAPI.getAllTodos(user.userId);
       if (response.success) {
         // 날짜별로 할일 그룹화
         const grouped = {};

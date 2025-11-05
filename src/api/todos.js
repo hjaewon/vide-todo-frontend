@@ -2,14 +2,18 @@ import axios from './axios';
 
 export const todosAPI = {
   // 특정 날짜의 모든 할일 조회
-  getTodosByDate: async (date) => {
-    const response = await axios.get(`/api/todos/date/${date}`);
+  getTodosByDate: async (date, userId) => {
+    const response = await axios.get(`/api/todos/date/${date}`, {
+      params: { userId }
+    });
     return response.data;
   },
 
   // 모든 할일 조회
-  getAllTodos: async () => {
-    const response = await axios.get('/api/todos');
+  getAllTodos: async (userId) => {
+    const response = await axios.get('/api/todos', {
+      params: { userId }
+    });
     return response.data;
   },
 
@@ -38,8 +42,10 @@ export const todosAPI = {
   },
 
   // 특정 날짜의 완료된 할일 삭제
-  deleteCompletedTodos: async (date) => {
-    const response = await axios.delete(`/api/todos/date/${date}/completed`);
+  deleteCompletedTodos: async (date, userId) => {
+    const response = await axios.delete(`/api/todos/date/${date}/completed`, {
+      params: { userId }
+    });
     return response.data;
   },
 };

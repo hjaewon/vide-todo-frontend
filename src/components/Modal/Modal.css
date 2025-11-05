@@ -4,15 +4,17 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.7);
   z-index: 1000;
+  backdrop-filter: blur(2px);
 }
 
 .modal-content {
   position: fixed;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  background: #FFFFFF;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 2px solid #000000;
   z-index: 1001;
   max-width: 90vw;
   max-height: 90vh;
@@ -29,9 +31,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border-bottom: 1px solid #e0e0e0;
-  background: #f8f9fa;
+  padding: 25px 30px;
+  border-bottom: 2px solid #000000;
+  background: #F5F5F5;
 }
 
 .drag-handle {
@@ -40,8 +42,12 @@
 
 .modal-header h2 {
   margin: 0;
-  font-size: 20px;
-  color: #333;
+  font-size: 18px;
+  color: #000000;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .modal-close-btn {
@@ -61,7 +67,8 @@
 }
 
 .modal-close-btn:hover {
-  background-color: #e0e0e0;
+  background-color: #000000;
+  color: #FFFFFF;
 }
 
 .modal-body {
@@ -110,21 +117,29 @@
 }
 
 .btn-add {
-  background: #667eea;
+  background: #000000;
   color: white;
+  border: 1px solid #D4AF37;
+  border-radius: 2px;
+  letter-spacing: 1px;
 }
 
 .btn-add:hover {
-  background: #764ba2;
+  background: #D4AF37;
+  color: #000000;
 }
 
 .btn-bulk {
-  background: #6c757d;
-  color: white;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 2px;
+  letter-spacing: 1px;
 }
 
 .btn-bulk:hover {
-  background: #5a6268;
+  background: #000000;
+  color: #FFFFFF;
 }
 
 .bulk-add-section {
@@ -163,21 +178,27 @@
 }
 
 .btn-primary {
-  background: #667eea;
+  background: #000000;
   color: white;
+  border-radius: 2px;
+  letter-spacing: 1px;
 }
 
 .btn-primary:hover {
-  background: #764ba2;
+  background: #1a1a1a;
 }
 
 .btn-secondary {
-  background: #6c757d;
-  color: white;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 2px;
+  letter-spacing: 1px;
 }
 
 .btn-secondary:hover {
-  background: #5a6268;
+  background: #000000;
+  color: #FFFFFF;
 }
 
 .todo-list {
@@ -236,21 +257,24 @@
 }
 
 .btn-edit {
-  background: #ffc107;
-  color: white;
+  background: #D4AF37;
+  color: #000000;
+  border-radius: 2px;
+  font-weight: 600;
 }
 
 .btn-edit:hover {
-  background: #e0a800;
+  background: #c9a22a;
 }
 
 .btn-delete {
-  background: #dc3545;
+  background: #000000;
   color: white;
+  border-radius: 2px;
 }
 
 .btn-delete:hover {
-  background: #c82333;
+  background: #8B0000;
 }
 
 .btn-save-edit {
@@ -336,6 +360,13 @@
   background: #218838;
 }
 
+.auto-save-info {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+}
+
 /* MonthYearPicker 스타일 */
 .month-year-picker {
   width: 400px;
@@ -346,12 +377,14 @@
 
 .year-title {
   cursor: pointer;
-  color: #667eea;
+  color: #000000;
   transition: color 0.3s;
+  font-weight: 500;
+  letter-spacing: 2px;
 }
 
 .year-title:hover {
-  color: #764ba2;
+  color: #D4AF37;
 }
 
 .month-grid,
@@ -364,30 +397,34 @@
 .month-btn,
 .year-btn {
   padding: 15px;
-  border: 1px solid #e0e0e0;
-  border-radius: 5px;
+  border: 1px solid #000000;
+  border-radius: 0;
   background: white;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.3s;
+  transition: all 0.2s;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
 .month-btn:hover,
 .year-btn:hover {
-  background: #f8f9ff;
-  border-color: #667eea;
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
 }
 
 .month-btn.active,
 .year-btn.active {
-  background: #667eea;
-  color: white;
-  border-color: #667eea;
+  background: #000000;
+  color: #D4AF37;
+  border: 2px solid #D4AF37;
 }
 
 /* SearchModal 스타일 */
 .search-modal {
-  width: 600px;
+  width: 700px;
+  height: 80vh;
   left: 50% !important;
   top: 50% !important;
   transform: translate(-50%, -50%);
@@ -396,7 +433,7 @@
 .search-input-group {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .search-input {
@@ -407,20 +444,77 @@
   font-size: 14px;
 }
 
-.btn-search {
-  padding: 12px 24px;
-  background: #667eea;
+.date-filter-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.date-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.date-input-wrapper label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  min-width: 140px;
+}
+
+.date-separator {
+  font-size: 18px;
+  color: #666;
+  padding: 0 5px;
+  margin-bottom: 5px;
+}
+
+.btn-clear-date {
+  padding: 8px 16px;
+  background: #6c757d;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-clear-date:hover {
+  background: #5a6268;
+}
+
+.btn-search {
+  padding: 12px 24px;
+  background: #000000;
+  color: white;
+  border: 1px solid #D4AF37;
+  border-radius: 2px;
+  cursor: pointer;
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   transition: all 0.3s;
 }
 
 .btn-search:hover:not(:disabled) {
-  background: #764ba2;
+  background: #D4AF37;
+  color: #000000;
 }
 
 .btn-search:disabled {
@@ -429,8 +523,9 @@
 }
 
 .search-results {
-  max-height: 400px;
+  flex: 1;
   overflow-y: auto;
+  min-height: 400px;
 }
 
 .no-results {
@@ -440,19 +535,26 @@
 }
 
 .search-result-item {
-  border: 1px solid #e0e0e0;
-  border-radius: 5px;
-  padding: 15px;
-  margin-bottom: 15px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #FFFFFF;
+  transition: all 0.3s;
+}
+
+.search-result-item:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .result-date {
   margin: 0 0 15px 0;
-  color: #667eea;
-  font-size: 18px;
-  font-weight: 700;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #D4AF37;
   padding-bottom: 10px;
-  border-bottom: 2px solid #e0e0e0;
 }
 
 .result-todos h4 {
@@ -487,36 +589,45 @@
 
 .result-type-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 0;
+  font-size: 10px;
   font-weight: 600;
-  color: white;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid;
 }
 
 .todo-badge {
-  background: #667eea;
+  background: #000000;
+  color: #D4AF37;
+  border-color: #D4AF37;
 }
 
 .activity-badge {
-  background: #28a745;
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #000000;
 }
 
 .completed-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 0;
+  font-size: 10px;
   font-weight: 600;
-  background: #ffc107;
-  color: white;
+  background: #D4AF37;
+  color: #000000;
+  border: 1px solid #D4AF37;
+  letter-spacing: 1px;
 }
 
 .time-badge {
-  color: #667eea;
+  color: #000000;
   font-size: 13px;
   font-weight: 600;
   min-width: 100px;
+  letter-spacing: 0.5px;
 }
 
 .activity-content {
@@ -531,9 +642,13 @@
     max-height: 95vh;
   }
 
-  .month-year-picker,
+  .month-year-picker {
+    width: 95vw !important;
+  }
+
   .search-modal {
     width: 95vw !important;
+    height: 85vh;
   }
 
   .modal-header {
@@ -541,11 +656,17 @@
   }
 
   .modal-header h2 {
-    font-size: 18px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
   }
 
   .modal-body {
     padding: 15px;
+  }
+
+  .todo-section h3,
+  .activity-section h3 {
+    font-size: 15px;
   }
 
   .todo-input-group {
@@ -559,22 +680,58 @@
   .btn-add,
   .btn-bulk {
     flex: 1;
+    font-size: 11px;
+    padding: 8px 12px;
+    letter-spacing: 0.5px;
   }
 
   .activity-label {
-    width: 100px;
-    font-size: 11px;
-    padding: 8px;
+    width: 80px;
+    font-size: 9px;
+    padding: 6px;
+    letter-spacing: 0;
   }
 
   .activity-input {
-    font-size: 13px;
-    padding: 8px;
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .result-type-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .time-badge {
+    font-size: 11px;
+    min-width: 80px;
   }
 
   .month-grid,
   .year-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .date-filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .date-input-wrapper {
+    width: 100%;
+  }
+
+  .date-input {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .date-separator {
+    display: none;
+  }
+
+  .btn-clear-date {
+    width: 100%;
   }
 }
 

@@ -44,6 +44,11 @@ const TodoModal = ({ date, onClose }) => {
     centerModal();
   }, [date]);
 
+  // 한일 변경 시 디버깅 로그
+  useEffect(() => {
+    console.log('한일 상태 변경됨:', activities);
+  }, [activities]);
+
   const centerModal = () => {
     if (modalRef.current) {
       const modalRect = modalRef.current.getBoundingClientRect();
@@ -56,7 +61,14 @@ const TodoModal = ({ date, onClose }) => {
 
   const loadTodos = async () => {
     try {
-      const response = await todosAPI.getTodosByDate(dateStr);
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        console.error('사용자 정보가 없습니다.');
+        return;
+      }
+
+      const response = await todosAPI.getTodosByDate(dateStr, user.userId);
       if (response.success) {
         setTodos(response.data);
       }
@@ -67,9 +79,36 @@ const TodoModal = ({ date, onClose }) => {
 
   const loadActivities = async () => {
     try {
-      const response = await activitiesAPI.getActivitiesByDate(dateStr);
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        console.error('사용자 정보가 없습니다.');
+        return;
+      }
+
+      const response = await activitiesAPI.getActivitiesByDate(dateStr, user.userId);
+      console.log('한일 로드 응답:', response);
+      
       if (response.success && response.data) {
-        setActivities(response.data);
+        // 데이터에서 userId, date, _id, __v 등 메타 필드 제외하고 시간대 필드만 추출
+        const activityData = {
+          hour_09_10: response.data.hour_09_10 || '',
+          hour_10_11: response.data.hour_10_11 || '',
+          hour_11_12: response.data.hour_11_12 || '',
+          hour_12_13: response.data.hour_12_13 || '',
+          hour_13_14: response.data.hour_13_14 || '',
+          hour_14_15: response.data.hour_14_15 || '',
+          hour_15_16: response.data.hour_15_16 || '',
+          hour_16_17: response.data.hour_16_17 || '',
+          hour_17_18: response.data.hour_17_18 || '',
+          hour_18_19: response.data.hour_18_19 || '',
+          hour_19_20: response.data.hour_19_20 || '',
+          hour_20_21: response.data.hour_20_21 || '',
+          hour_21_22: response.data.hour_21_22 || '',
+          hour_22_23: response.data.hour_22_23 || '',
+        };
+        console.log('한일 상태 설정:', activityData);
+        setActivities(activityData);
       }
     } catch (error) {
       console.error('한일 로드 실패:', error);
@@ -253,7 +292,22 @@ const TodoModal = ({ date, onClose }) => {
       >
         <div ref={dragHandleRef} className="modal-header drag-handle">
           <h2>{dateStr} 할일</h2>
-          <button onClick={onClose} className="modal-close-btn">
+          <button onClick={() => {
+            // 팝업 닫을 때 한일 자동 저장
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.userId) {
+              activitiesAPI.saveActivities({
+                userId: user.userId,
+                date: dateStr,
+                ...activities,
+              }).then(() => {
+                console.log('한일 자동 저장 완료');
+              }).catch((error) => {
+                console.error('한일 자동 저장 실패:', error);
+              });
+            }
+            onClose();
+          }} className="modal-close-btn">
             ✕
           </button>
         </div>
@@ -389,9 +443,7 @@ const TodoModal = ({ date, onClose }) => {
                 </div>
               ))}
             </div>
-            <button onClick={saveActivities} className="btn-save-activities">
-              한일 저장
-            </button>
+            <p className="auto-save-info">💡 팝업을 닫으면 자동으로 저장됩니다</p>
           </div>
         </div>
       </div>

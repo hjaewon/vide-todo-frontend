@@ -3,24 +3,49 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
   padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 20px); }
 }
 
 .auth-box {
-  background: white;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.98);
+  padding: 50px 40px;
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  border-top: 3px solid #D4AF37;
+  position: relative;
+  z-index: 1;
 }
 
 .auth-box h1 {
   text-align: center;
-  color: #667eea;
+  color: #000000;
   margin-bottom: 10px;
-  font-size: 28px;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .auth-box h2 {
@@ -54,7 +79,8 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #000000;
+  background: #fafafa;
 }
 
 .form-group input:disabled {
@@ -84,13 +110,17 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #000000;
+  color: #FFFFFF;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 2px;
 }
 
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  background: #1a1a1a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .btn-primary:disabled {
@@ -99,15 +129,17 @@
 }
 
 .btn-secondary {
-  background: #6c757d;
-  color: white;
+  background: #D4AF37;
+  color: #000000;
   width: auto;
   padding: 12px 20px;
   white-space: nowrap;
+  font-weight: 600;
+  border-radius: 2px;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #5a6268;
+  background: #c9a22a;
 }
 
 .btn-secondary:disabled {
@@ -141,16 +173,19 @@
 .link-button {
   background: none;
   border: none;
-  color: #667eea;
+  color: #000000;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
   text-decoration: none;
   transition: color 0.3s;
+  font-weight: 500;
+  letter-spacing: 0.5px;
 }
 
 .link-button:hover {
-  color: #764ba2;
-  text-decoration: underline;
+  color: #D4AF37;
+  text-decoration: none;
+  border-bottom: 1px solid #D4AF37;
 }
 
 .auth-links span {
@@ -165,26 +200,52 @@
   line-height: 1.5;
 }
 
-/* 모바일 반응형 */
+/* 모바일 반응형 - 아이폰 SE 최적화 */
 @media (max-width: 480px) {
+  .auth-container {
+    padding: 15px;
+  }
+
   .auth-box {
     padding: 30px 20px;
+    max-width: 100%;
   }
 
   .auth-box h1 {
-    font-size: 24px;
+    font-size: 22px;
+    letter-spacing: 4px;
   }
 
   .auth-box h2 {
-    font-size: 18px;
+    font-size: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input {
+    padding: 10px;
+    font-size: 14px;
   }
 
   .input-with-button {
     flex-direction: column;
   }
 
+  .btn-primary,
   .btn-secondary {
     width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .link-button {
+    font-size: 12px;
   }
 }
 

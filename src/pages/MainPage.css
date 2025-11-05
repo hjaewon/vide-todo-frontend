@@ -9,15 +9,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 30px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 40px;
+  background: #000000;
   color: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #D4AF37;
 }
 
 .main-header h1 {
   margin: 0;
   font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .user-info {
@@ -31,19 +36,23 @@
 }
 
 .logout-btn {
-  background: rgba(255, 255, 255, 0.2);
+  background: transparent;
   color: white;
-  border: 1px solid white;
-  padding: 8px 16px;
-  border-radius: 5px;
+  border: 1px solid #D4AF37;
+  padding: 8px 20px;
+  border-radius: 2px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
   transition: all 0.3s;
 }
 
 .logout-btn:hover {
-  background: white;
-  color: #667eea;
+  background: #D4AF37;
+  color: #000000;
+  border-color: #D4AF37;
 }
 
 .main-content {
@@ -73,14 +82,90 @@
   opacity: 0;
 }
 
-/* 모바일 반응형 */
+.memo-toggle-btn-global {
+  position: fixed !important;
+  right: 30px !important;
+  bottom: 30px !important;
+  background: #000000;
+  color: white;
+  border: 1px solid #D4AF37;
+  padding: 15px 30px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s;
+  z-index: 9999 !important;
+  display: block !important;
+}
+
+.memo-toggle-btn-global:hover {
+  background: #D4AF37;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* 모바일 반응형 - 아이폰 SE 최적화 */
+@media (max-width: 480px) {
+  .main-header {
+    padding: 15px;
+  }
+
+  .main-header h1 {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+
+  .user-info {
+    gap: 8px;
+  }
+
+  .user-info span {
+    font-size: 11px;
+  }
+
+  .logout-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  .main-content {
+    flex-direction: column;
+  }
+
+  .calendar-section {
+    width: 100% !important;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .memo-section {
+    width: 100% !important;
+    height: 50vh;
+    min-height: 300px;
+  }
+
+  .memo-toggle-btn-global {
+    right: 15px !important;
+    bottom: 15px !important;
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 768px) {
   .main-header {
-    padding: 12px 15px;
+    padding: 12px 20px;
   }
 
   .main-header h1 {
     font-size: 18px;
+    letter-spacing: 4px;
   }
 
   .user-info span {
@@ -88,7 +173,7 @@
   }
 
   .logout-btn {
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-size: 12px;
   }
 
@@ -107,8 +192,11 @@
     height: 50vh;
   }
 
-  .memo-section.hidden {
-    height: 0;
+  .memo-toggle-btn-global {
+    right: 15px !important;
+    bottom: 15px !important;
+    padding: 12px 24px;
+    font-size: 14px;
   }
 }
 

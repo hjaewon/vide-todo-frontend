@@ -2,15 +2,18 @@ import axios from './axios';
 
 export const activitiesAPI = {
   // 모든 한일 조회 (검색용)
-  getAllActivities: async (searchTerm = '') => {
-    const params = searchTerm ? { search: searchTerm } : {};
+  getAllActivities: async (userId, searchTerm = '') => {
+    const params = { userId };
+    if (searchTerm) params.search = searchTerm;
     const response = await axios.get('/api/activities', { params });
     return response.data;
   },
 
   // 특정 날짜의 한일 조회
-  getActivitiesByDate: async (date) => {
-    const response = await axios.get(`/api/activities/${date}`);
+  getActivitiesByDate: async (date, userId) => {
+    const response = await axios.get(`/api/activities/${date}`, {
+      params: { userId }
+    });
     return response.data;
   },
 

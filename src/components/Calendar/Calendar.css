@@ -2,8 +2,8 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  background: white;
+  padding: 30px;
+  background: #F5F5F5;
 }
 
 .calendar-header {
@@ -17,48 +17,57 @@
 
 .calendar-title {
   font-size: 24px;
-  font-weight: 600;
-  color: #333;
+  font-weight: 300;
+  color: #000000;
   cursor: pointer;
-  padding: 5px 15px;
-  border-radius: 5px;
-  transition: background-color 0.3s;
+  padding: 8px 20px;
+  border-radius: 2px;
+  transition: all 0.3s;
+  letter-spacing: 3px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .calendar-title:hover {
-  background-color: #f0f0f0;
+  background-color: #000000;
+  color: #FFFFFF;
 }
 
 .nav-button {
-  background: none;
-  border: none;
-  font-size: 20px;
+  background: #FFFFFF;
+  border: 1px solid #000000;
+  font-size: 18px;
   cursor: pointer;
-  padding: 5px 10px;
-  color: #667eea;
-  transition: color 0.3s;
+  padding: 8px 14px;
+  color: #000000;
+  transition: all 0.3s;
+  border-radius: 2px;
 }
 
 .nav-button:hover {
-  color: #764ba2;
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
 }
 
 .search-button {
   position: absolute;
   right: 0;
-  background: #667eea;
+  background: #000000;
   color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
+  border: 1px solid #D4AF37;
+  padding: 10px 20px;
+  border-radius: 2px;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 16px;
   transition: all 0.3s;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
 .search-button:hover {
-  background: #764ba2;
-  transform: translateY(-2px);
+  background: #D4AF37;
+  color: #000000;
+  border-color: #D4AF37;
 }
 
 .calendar-grid {
@@ -97,23 +106,32 @@
 }
 
 .calendar-day {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 8px;
+  border: 1px solid #d0d0d0;
+  border-radius: 0;
+  padding: 12px;
   cursor: pointer;
   position: relative;
-  transition: all 0.3s;
-  background: white;
-  min-height: 80px;
+  transition: all 0.2s;
+  background: #FFFFFF;
+  min-height: 90px;
   display: flex;
   flex-direction: column;
 }
 
 .calendar-day:hover {
-  background-color: #f8f9ff;
-  border-color: #667eea;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #D4AF37;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-day:hover .day-number {
+  color: #FFFFFF;
+}
+
+.calendar-day:hover .todo-count {
+  background: #D4AF37;
+  color: #000000;
 }
 
 .calendar-day.other-month {
@@ -122,9 +140,14 @@
 }
 
 .calendar-day.today {
-  background-color: #fff3cd;
-  border-color: #ffc107;
-  font-weight: bold;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #D4AF37;
+  font-weight: 500;
+}
+
+.calendar-day.today .day-number {
+  color: #D4AF37;
 }
 
 .day-number {
@@ -142,31 +165,38 @@
 }
 
 .todo-count {
-  background: #667eea;
-  color: white;
-  padding: 2px 8px;
-  border-radius: 10px;
+  background: #000000;
+  color: #D4AF37;
+  padding: 3px 10px;
+  border-radius: 0;
   font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid #D4AF37;
 }
 
 /* 미리보기 툴팁 */
 .todo-preview {
   position: fixed;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  padding: 12px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 16px;
   z-index: 1000;
   max-width: 300px;
   pointer-events: none;
 }
 
 .preview-title {
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #333;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #000000;
   font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #D4AF37;
+  padding-bottom: 8px;
 }
 
 .preview-list {
@@ -187,14 +217,69 @@
 }
 
 .preview-list li.more {
-  color: #667eea;
-  font-style: italic;
+  color: #D4AF37;
+  font-style: normal;
+  font-weight: 500;
 }
 
-/* 모바일 반응형 */
-@media (max-width: 768px) {
+/* 모바일 반응형 - 아이폰 SE 최적화 */
+@media (max-width: 480px) {
   .calendar-container {
     padding: 10px;
+  }
+
+  .calendar-header {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .calendar-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 6px 12px;
+  }
+
+  .nav-button {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .search-button {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .calendar-day {
+    min-height: 50px;
+    padding: 5px;
+  }
+
+  .day-number {
+    font-size: 11px;
+  }
+
+  .todo-count {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+
+  .weekday {
+    font-size: 11px;
+    padding: 6px 0;
+  }
+
+  .todo-preview {
+    max-width: 250px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 15px;
   }
 
   .calendar-header {
@@ -211,13 +296,13 @@
 
   .search-button {
     position: static;
-    padding: 6px 12px;
-    font-size: 16px;
+    padding: 8px 16px;
+    font-size: 14px;
   }
 
   .calendar-day {
-    min-height: 60px;
-    padding: 5px;
+    min-height: 70px;
+    padding: 8px;
   }
 
   .day-number {

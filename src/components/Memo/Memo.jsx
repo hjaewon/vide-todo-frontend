@@ -13,7 +13,14 @@ const Memo = ({ isVisible, onToggle }) => {
 
   const loadMemo = async () => {
     try {
-      const response = await memosAPI.getMemo();
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        console.error('사용자 정보가 없습니다.');
+        return;
+      }
+
+      const response = await memosAPI.getMemo(user.userId);
       if (response.success && response.data) {
         setContent(response.data.content || '');
       }
@@ -25,8 +32,15 @@ const Memo = ({ isVisible, onToggle }) => {
   const saveMemo = async (contentToSave) => {
     setIsSaving(true);
     try {
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        console.error('사용자 정보가 없습니다.');
+        return;
+      }
+
       console.log('메모 저장 시작:', contentToSave);
-      const response = await memosAPI.saveMemo(contentToSave || content);
+      const response = await memosAPI.saveMemo(user.userId, contentToSave || content);
       console.log('메모 저장 응답:', response);
       
       if (response.success) {
@@ -58,12 +72,9 @@ const Memo = ({ isVisible, onToggle }) => {
     return () => clearTimeout(timer);
   }, [content]);
 
+  // isVisible이 false면 null 반환 (버튼은 MainPage에서 렌더링)
   if (!isVisible) {
-    return (
-      <button className="memo-toggle-btn" onClick={onToggle}>
-        📝 메모 열기
-      </button>
-    );
+    return null;
   }
 
   return (

@@ -23,10 +23,17 @@ const MainPage = () => {
         <div className={`calendar-section ${!isMemoVisible ? 'full-width' : ''}`}>
           <Calendar />
         </div>
-        <div className={`memo-section ${!isMemoVisible ? 'hidden' : ''}`}>
-          <Memo isVisible={isMemoVisible} onToggle={() => setIsMemoVisible(!isMemoVisible)} />
-        </div>
+        {isMemoVisible && (
+          <div className="memo-section">
+            <Memo isVisible={isMemoVisible} onToggle={() => setIsMemoVisible(!isMemoVisible)} />
+          </div>
+        )}
       </div>
+      {!isMemoVisible && (
+        <button className="memo-toggle-btn-global" onClick={() => setIsMemoVisible(true)}>
+          📝 메모 열기
+        </button>
+      )}
     </div>
   );
 };

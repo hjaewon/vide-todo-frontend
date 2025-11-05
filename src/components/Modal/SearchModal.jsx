@@ -7,6 +7,8 @@ const SearchModal = ({ onClose }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
 
   const handleSearch = async () => {
     if (!searchTerm.trim()) {
@@ -18,11 +20,20 @@ const SearchModal = ({ onClose }) => {
     try {
       console.log('검색 시작:', searchTerm);
       
+      // 로그인한 사용자 정보 가져오기
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      if (!user.userId) {
+        alert('로그인이 필요합니다.');
+        return;
+      }
+
       // 할일과 한일을 동시에 검색
       const [todosResponse, activitiesResponse] = await Promise.all([
-        todosAPI.getAllTodos(),
-        activitiesAPI.getAllActivities(searchTerm)
+        todosAPI.getAllTodos(user.userId),
+        activitiesAPI.getAllActivities(user.userId, searchTerm)
       ]);
+      
+      console.log('날짜 필터:', { startDate, endDate });
       
       console.log('할일 응답:', todosResponse);
       console.log('한일 응답:', activitiesResponse);
@@ -96,10 +107,29 @@ const SearchModal = ({ onClose }) => {
 
       console.log('검색 결과:', results);
 
-      // 날짜별로 내림차순 정렬
-      results.sort((a, b) => new Date(b.date) - new Date(a.date));
+      // 날짜 필터링 적용
+      let filteredResults = results;
+      if (startDate || endDate) {
+        filteredResults = results.filter((result) => {
+          const resultDate = new Date(result.date);
+          const start = startDate ? new Date(startDate) : null;
+          const end = endDate ? new Date(endDate) : null;
+          
+          if (start && end) {
+            return resultDate >= start && resultDate <= end;
+          } else if (start) {
+            return resultDate >= start;
+          } else if (end) {
+            return resultDate <= end;
+          }
+          return true;
+        });
+      }
 
-      setSearchResults(results);
+      // 날짜별로 내림차순 정렬
+      filteredResults.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      setSearchResults(filteredResults);
       
       if (results.length === 0) {
         console.log('검색 결과 없음');
@@ -139,6 +169,41 @@ const SearchModal = ({ onClose }) => {
             >
               {loading ? '검색 중...' : '검색'}
             </button>
+          </div>
+
+          <div className="date-filter-group">
+            <div className="date-input-wrapper">
+              <label htmlFor="startDate">시작일</label>
+              <input
+                type="date"
+                id="startDate"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="date-input"
+              />
+            </div>
+            <span className="date-separator">~</span>
+            <div className="date-input-wrapper">
+              <label htmlFor="endDate">종료일</label>
+              <input
+                type="date"
+                id="endDate"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="date-input"
+              />
+            </div>
+            {(startDate || endDate) && (
+              <button
+                onClick={() => {
+                  setStartDate('');
+                  setEndDate('');
+                }}
+                className="btn-clear-date"
+              >
+                날짜 초기화
+              </button>
+            )}
           </div>
 
           <div className="search-results">
